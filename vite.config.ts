@@ -17,10 +17,12 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'zustand'],
-          'motion-vendor': ['framer-motion'],
-          'icons-vendor': ['lucide-react'],
+        manualChunks(id: string) {
+          if (id.includes('framer-motion')) return 'motion-vendor';
+          if (id.includes('lucide-react')) return 'icons-vendor';
+          if (id.includes('node_modules/react') || id.includes('node_modules/zustand')) {
+            return 'react-vendor';
+          }
         },
       },
     },
