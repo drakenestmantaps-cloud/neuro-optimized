@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Neuro</string>
+    <string name="title_activity_main">Neuro</string>
+    <string name="package_name">com.neuro.ailearning</string>
+    <string name="custom_url_scheme">com.neuro.ailearning</string>
+</resources>
